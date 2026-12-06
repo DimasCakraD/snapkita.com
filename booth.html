@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photobooth - SnapKita</title>
+  <meta name="theme-color" content="#2d4beb">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="booth">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="./"><i aria-hidden="true"></i>SnapKita</a>
+      <button class="btn small ghost" id="restartBtn" type="button" hidden>Mulai dari awal</button>
+    </div>
+
+    <!-- 1. Atur -->
+    <section class="view" id="viewSetup" aria-label="Atur photobooth">
+      <div class="setup">
+        <div>
+          <div class="panel">
+            <h2>Pilih layout</h2>
+            <p class="hint">Semua layout siap cetak ukuran 4R.</p>
+            <div class="chips" id="layoutChips"></div>
+          </div>
+          <div class="panel">
+            <h2>Pilih tema</h2>
+            <p class="hint">Tema bisa diganti lagi nanti saat mengedit.</p>
+            <div class="theme-row" id="setupThemes"></div>
+            <div class="swatches" id="setupSwatches" hidden></div>
+          </div>
+        </div>
+        <aside class="panel start-box">
+          <h2>Dari mana fotonya?</h2>
+          <div class="tabs" role="tablist" style="margin-top:12px">
+            <button type="button" role="tab" id="srcCamera" aria-selected="true">Kamera</button>
+            <button type="button" role="tab" id="srcUpload" aria-selected="false">Unggah</button>
+          </div>
+          <div id="camBox">
+            <p class="note" id="camNote">Foto diambil otomatis dengan hitungan mundur. Browser akan meminta izin kamera.</p>
+            <p class="note warn" id="httpsNote" hidden>Alamat ini bukan HTTPS, jadi kamera langsung mungkin diblokir. Kamu masih bisa memakai kamera HP lewat langkah berikutnya, atau unggah dari galeri.</p>
+            <button class="btn primary" id="startCamBtn" type="button">Mulai foto</button>
+          </div>
+          <div id="uploadBox" hidden>
+            <div class="drop" id="dropZone">
+              <strong>Seret foto ke sini</strong>
+              <span class="note" id="uploadNote">atau pilih dari galeri</span>
+              <button class="btn primary" id="pickBtn" type="button">Pilih foto</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Kamera -->
+    <section class="view" id="viewCam" aria-label="Ambil foto" hidden>
+      <div class="cam">
+        <div class="cam-stage" id="camStage">
+          <video id="video" playsinline muted autoplay></video>
+          <img class="shot-preview" id="shotPreview" alt="" hidden>
+          <div class="count" id="count" aria-live="assertive"></div>
+          <div class="cam-msg" id="camMsg" hidden></div>
+        </div>
+        <div class="dots" id="dots" aria-label="Kemajuan foto"></div>
+        <div class="cam-actions">
+          <button class="btn primary" id="shootBtn" type="button">Mulai hitung mundur</button>
+          <button class="btn" id="switchBtn" type="button" hidden>Ganti kamera</button>
+          <button class="btn ghost" id="camBackBtn" type="button">Kembali</button>
+        </div>
+        <div class="cam-opts" id="camOpts">
+          <label>Timer
+            <select id="timerSel">
+              <option value="3">3 detik</option>
+              <option value="5">5 detik</option>
+              <option value="10">10 detik</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="mirrorChk"> Cermin</label>
+          <label><input type="checkbox" id="soundChk"> Suara</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Edit -->
+    <section class="view" id="viewEdit" aria-label="Edit dan unduh" hidden>
+      <div class="edit">
+        <div class="preview-box">
+          <canvas id="preview" aria-label="Pratinjau hasil foto"></canvas>
+        </div>
+        <div class="tools panel">
+          <div class="tabs" role="tablist" id="editTabs">
+            <button type="button" role="tab" data-tab="filter" aria-selected="true">Filter</button>
+            <button type="button" role="tab" data-tab="tema" aria-selected="false">Tema</button>
+            <button type="button" role="tab" data-tab="stiker" aria-selected="false">Stiker</button>
+            <button type="button" role="tab" data-tab="teks" aria-selected="false">Teks</button>
+            <button type="button" role="tab" data-tab="foto" aria-selected="false">Foto</button>
+          </div>
+
+          <div id="tab-filter" class="tabpanel">
+            <div class="filters" id="filterGrid"></div>
+          </div>
+
+          <div id="tab-tema" class="tabpanel" hidden>
+            <div class="theme-row" id="editThemes"></div>
+            <div class="swatches" id="editSwatches" hidden></div>
+          </div>
+
+          <div id="tab-stiker" class="tabpanel" hidden>
+            <div class="chips" id="stickerCats"></div>
+            <div class="emoji-grid" id="emojiGrid"></div>
+            <div id="stickerCtl" hidden>
+              <div class="field">
+                <label for="stickerSize">Ukuran stiker terpilih</label>
+                <input type="range" id="stickerSize">
+              </div>
+              <button class="btn small" id="stickerDel" type="button">Hapus stiker ini</button>
+            </div>
+            <p class="note" id="stickerHint">Ketuk stiker untuk menambahkan, lalu geser di pratinjau. Ketuk stiker di pratinjau untuk memilihnya.</p>
+            <button class="btn small ghost" id="stickerClear" type="button" hidden>Hapus semua stiker</button>
+          </div>
+
+          <div id="tab-teks" class="tabpanel" hidden>
+            <div class="field">
+              <label for="captionInput">Teks di bagian bawah</label>
+              <input type="text" id="captionInput" maxlength="28" autocomplete="off">
+            </div>
+            <div class="field">
+              <span class="lbl">Gaya huruf</span>
+              <div class="chips" id="fontChips"></div>
+            </div>
+            <label class="check"><input type="checkbox" id="dateChk"> Tampilkan tanggal</label>
+          </div>
+
+          <div id="tab-foto" class="tabpanel" hidden>
+            <div class="photos-list" id="photosList"></div>
+            <button class="btn small" id="fillBtn" type="button" style="margin-top:12px" hidden>Isi slot kosong dari galeri</button>
+          </div>
+
+          <p class="note warn" id="fillWarn" hidden></p>
+          <div class="actions">
+            <button class="btn primary" id="downloadBtn" type="button">Unduh PNG</button>
+            <button class="btn" id="shareBtn" type="button" hidden>Bagikan</button>
+            <button class="btn" id="gifBtn" type="button" hidden>Unduh GIF (strip hidup)</button>
+          </div>
+          <div class="actions" style="margin-top:10px">
+            <button class="btn flash" id="sheetBtn" type="button" hidden>Unduh lembar 4R (2 strip)</button>
+          </div>
+          <div style="margin-top:12px"><img id="gifOut" alt="Pratinjau GIF strip hidup" hidden style="max-width:100%;max-height:420px;border-radius:8px;margin-bottom:8px"><a class="btn primary" id="gifSave" hidden>Simpan GIF</a></div>
+          <p class="note" id="sheetNote" hidden style="margin-bottom:0">Lembar 4R berisi dua strip yang sama. Cetak lalu gunting di tengah.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="flashfx" id="flashfx"></div>
+  <div class="toast" id="toast" hidden></div>
+  <input type="file" id="fileInput" accept="image/*" multiple hidden>
+  <input type="file" id="fileOne" accept="image/*" hidden>
+  <input type="file" id="fileNative" accept="image/*" capture="user" hidden>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/themes.js"></script>
+  <script src="assets/js/render.js"></script>
+  <script src="assets/js/booth.js"></script>
+</body>
+</html>

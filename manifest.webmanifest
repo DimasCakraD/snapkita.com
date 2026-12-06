@@ -1,0 +1,16 @@
+{
+  "name": "SnapKita - Photobooth online",
+  "short_name": "SnapKita",
+  "description": "Photobooth online gratis. Foto diproses di perangkatmu.",
+  "start_url": "booth.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f5fa",
+  "theme_color": "#2d4beb",
+  "lang": "id",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

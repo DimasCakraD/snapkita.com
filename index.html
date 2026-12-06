@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SnapKita - Photobooth online gratis</title>
+  <meta name="description" content="Photobooth online gratis. Ambil foto dengan kamera atau unggah dari galeri, pilih tema, lalu unduh strip foto siap cetak. Tanpa daftar, tanpa watermark.">
+  <meta name="theme-color" content="#2d4beb">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="./"><i aria-hidden="true"></i>SnapKita</a>
+      <nav class="nav" aria-label="Menu utama">
+        <a href="#tema">Tema</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#acara">Untuk acara</a>
+        <a class="btn primary small" href="booth.html">Mulai foto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Strip foto ala photobooth, langsung dari HP atau laptop.</h1>
+          <p class="lead">Ambil foto dengan kamera atau unggah dari galeri, pilih tema, tambah stiker, lalu unduh hasil yang siap dicetak.</p>
+          <div class="cta">
+            <a class="btn primary" id="startBtn" href="booth.html">Mulai photobooth</a>
+            <a class="btn" href="booth.html?sumber=unggah">Unggah dari galeri</a>
+          </div>
+          <ul class="promises">
+            <li>Gratis</li>
+            <li>Tanpa daftar</li>
+            <li>Tanpa watermark</li>
+            <li>Foto tidak diunggah ke server</li>
+          </ul>
+        </div>
+        <div class="strip-stage" aria-hidden="true">
+          <canvas id="heroStrip" width="600" height="1800"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tema">
+      <div class="wrap">
+        <h2>Pilih tema yang cocok dengan momenmu</h2>
+        <p class="sub">Dari polos sampai batik. Klik salah satu untuk langsung mulai dengan tema itu.</p>
+        <div class="themes" id="themeGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="fitur">
+      <div class="wrap">
+        <h2>Dibuat supaya cepat dan ringan</h2>
+        <p class="sub">Semuanya berjalan di browser kamu. Tidak perlu akun dan tidak perlu pasang aplikasi.</p>
+        <dl class="features">
+          <div><dt>Kamera atau galeri</dt><dd>Foto langsung dengan hitungan mundur, atau pakai foto yang sudah ada di perangkatmu.</dd></div>
+          <div><dt>Siap cetak 4R</dt><dd>Strip 2x6 inci dan lembar 4x6 inci pada 300 dpi. Strip bisa diunduh dua sekaligus dalam satu lembar 4R.</dd></div>
+          <div><dt>Filter, stiker, dan teks</dt><dd>Sembilan filter, stiker yang bisa digeser dan diperbesar, plus teks dan tanggal di bagian bawah.</dd></div>
+          <div><dt>Fotomu tetap milikmu</dt><dd>Foto diproses di perangkatmu dan tidak dikirim ke mana pun. Tutup halaman, foto hilang.</dd></div>
+          <div><dt>Bisa dipasang di HP</dt><dd>Pasang ke layar utama seperti aplikasi. Setelah dibuka sekali, bagian dasarnya tetap jalan tanpa internet.</dd></div>
+          <div><dt>Hemat kuota</dt><dd>Halaman kecil dan tanpa gambar berat, jadi nyaman dibuka di HP dengan kuota terbatas.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="acara">
+      <div class="wrap">
+        <div class="event">
+          <div>
+            <h2>Untuk wedding dan acara</h2>
+            <p>Layar sentuh penuh untuk tamu, tema dengan nama dan tanggal acara, galeri tamu, dan hapus foto otomatis setelah acara. Dibuat khusus untuk satu acara, bukan paket umum.</p>
+          </div>
+          <div class="side">
+            <a class="btn flash" id="waBtn" href="#" hidden>Tanya paket acara</a>
+            <span class="soon" id="soonTag">Segera hadir</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">SnapKita. Foto diproses di perangkatmu.</div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/themes.js"></script>
+  <script src="assets/js/render.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>
