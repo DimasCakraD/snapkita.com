@@ -36,6 +36,7 @@
 
   // pratinjau tiap tema
   const grid = document.getElementById('themeGrid');
+  const facGrid = document.getElementById('facultyGrid');
   SK.themes.forEach(t => {
     const a = document.createElement('a');
     a.className = 'theme-card';
@@ -47,9 +48,9 @@
     ctx.scale(0.5, 0.5);
     SK.render(ctx, opts(t.id, n));
     const label = document.createElement('span');
-    label.textContent = t.name;
+    label.textContent = t.label || t.name;
     a.append(cv, label);
-    grid.appendChild(a);
+    (t.group === 'fakultas' ? facGrid : grid).appendChild(a);
   });
 
   // tombol WhatsApp hanya muncul kalau nomor diisi di config.js

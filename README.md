@@ -57,3 +57,22 @@ assets/
 - Dinding Foto dan Foto Bareng (butuh penyimpanan online).
 - QR code unduh (butuh tempat menyimpan foto sementara).
 - Mode event: layar sentuh penuh, reset otomatis, galeri tamu, hapus foto otomatis, cetak langsung.
+
+## Frame fakultas dan jurusan
+
+Ada 12 frame fakultas: FEB, Teknik, Ilmu Komputer, Kedokteran dan Kesehatan, Hukum, FISIP, Ilmu Budaya,
+FKIP, Pertanian, MIPA, Psikologi, serta Seni Rupa dan Desain. Semua ada di `assets/js/faculties.js`.
+
+- **Fakultas = frame.** Tiap fakultas adalah satu tema (id `f-feb`, `f-teknik`, dan seterusnya) yang digambar
+  dengan canvas: warna dasar, deretan ikon di sekeliling strip, dan footer yang dibuat tenang supaya teks terbaca.
+- **Jurusan = teks dan stiker.** Memilih jurusan mengisi teks bawah (bisa diganti, misalnya dengan nama kampus)
+  dan menampilkan paket stiker jurusan itu di urutan pertama tab Stiker.
+- Alamat langsung ke satu frame: `booth.html?tema=f-teknik`.
+
+Menambah jurusan: tambahkan `{ n: 'Nama Jurusan', s: ['🏭', '📦'] }` ke daftar `majors` fakultasnya. `s` adalah stiker
+khusus jurusan (boleh dikosongkan, maka dipakai stiker fakultas).
+
+Mengganti dengan frame buatan sendiri: ubah fungsi `bg(ctx, g)` sebuah tema agar memanggil `ctx.drawImage()`
+dari file di `assets/frames/`. Data jurusan dan stiker tidak perlu diubah.
+
+Catatan: jangan memakai logo atau lambang resmi kampus dan fakultas karena itu merek terdaftar.

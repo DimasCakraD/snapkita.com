@@ -212,6 +212,14 @@ body.booth { min-height: 100dvh; }
   .preview-box canvas { max-height: 56dvh; }
 }
 
+/* frame fakultas dan jurusan */
+.fak { margin-top: 18px; padding-top: 14px; border-top: 2px dashed var(--line); }
+.fak-title { font-weight: 700; font-size: 16px; margin: 0 0 2px; font-family: var(--display, inherit); }
+.fak-row { flex-wrap: wrap; overflow: visible; gap: 8px; }
+.fak-row .theme-pick { width: 84px; text-align: center; font-size: 13px; }
+.fak-wrap { margin: 12px 0 0; }
+.fak-major { width: 100%; min-height: 46px; border: 2px solid var(--line); border-radius: 12px; padding: 0 10px; background: var(--surface); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

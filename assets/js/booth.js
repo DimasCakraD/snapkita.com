@@ -11,6 +11,7 @@
     layoutId: 'strip4',
     themeId: 'polos',
     themeColor: '#ffffff',
+    major: '',      // jurusan terpilih (hanya berlaku untuk tema fakultas)
     filterId: 'asli',
     caption: SK.brand.defaultCaption,
     font: 'sans',
@@ -35,7 +36,7 @@
   };
 
   /* ---------- preferensi ---------- */
-  const PREF_KEYS = ['layoutId', 'themeId', 'themeColor', 'caption', 'font', 'showDate', 'timer', 'sound', 'mirror'];
+  const PREF_KEYS = ['layoutId', 'themeId', 'themeColor', 'major', 'caption', 'font', 'showDate', 'timer', 'sound', 'mirror'];
   try {
     const saved = JSON.parse(localStorage.getItem('snapkita.prefs') || '{}');
     PREF_KEYS.forEach(k => { if (saved[k] !== undefined) state[k] = saved[k]; });
@@ -54,6 +55,10 @@
   if (params.get('sumber') === 'unggah') state.source = 'upload';
   if (!SK.layouts.some(l => l.id === state.layoutId)) state.layoutId = 'strip4';
   if (!SK.themes.some(t => t.id === state.themeId)) state.themeId = 'polos';
+  { // jurusan hanya sah kalau milik fakultas dari tema yang sedang dipakai
+    const f0 = SK.getFaculty(state.themeId);
+    if (!f0 || !f0.majors.some(m => m.n === state.major)) state.major = '';
+  }
 
   const layout = () => SK.getLayout(state.layoutId);
   const theme = () => SK.getTheme(state.themeId);
@@ -114,6 +119,7 @@
         state.stickers = [];
         buildLayoutChips();
         buildThemePicker($('#setupThemes'), $('#setupSwatches'));
+        buildFakultas($('#setupFak'));
       });
       box.appendChild(b);
     });
@@ -176,7 +182,7 @@
 
   function buildThemePicker(row, swatchBox) {
     row.innerHTML = '';
-    SK.themes.forEach(t => {
+    SK.themes.filter(t => t.group !== 'fakultas').forEach(t => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'theme-pick';
@@ -191,6 +197,7 @@
         savePrefs();
         $$('.theme-pick').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.theme === state.themeId)));
         updateSwatchVisibility();
+        refreshFak();
         requestRender();
       });
       row.appendChild(b);
@@ -212,6 +219,127 @@
     const custom = theme().custom;
     $('#setupSwatches').hidden = !custom;
     $('#editSwatches').hidden = !custom;
+  }
+
+  /* ---------- frame fakultas dan jurusan ---------- */
+  function setCaption(t) {
+    state.caption = t;
+    const inp = $('#captionInput');
+    if (inp) inp.value = t;
+  }
+
+  function setFakultas(themeId) {
+    if (themeId === state.themeId) return;
+    const prevMajor = state.major;
+    state.themeId = themeId;
+    state.major = '';
+    // teks bawah yang berasal dari jurusan sebelumnya dikembalikan ke bawaan
+    if (prevMajor && state.caption === prevMajor) setCaption(SK.brand.defaultCaption);
+    savePrefs();
+    $$('.theme-pick').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.theme === state.themeId)));
+    updateSwatchVisibility();
+    refreshFak();
+    if (!$('#viewEdit').hidden) buildStickerUi();
+    requestRender();
+  }
+
+  function setMajor(name) {
+    const old = state.major;
+    state.major = name;
+    if (name) setCaption(name);
+    else if (old && state.caption === old) setCaption(SK.brand.defaultCaption);
+    savePrefs();
+    if (!$('#viewEdit').hidden) buildStickerUi();
+    requestRender();
+  }
+
+  /* Kategori stiker "jurusan" selalu di urutan pertama selama tema fakultas dipakai. */
+  let majorKey = '';
+  function syncMajorStickers() {
+    const f = SK.getFaculty(state.themeId);
+    const idx = SK.stickers.findIndex(c => c.major);
+    if (!f) {
+      if (idx >= 0) {
+        SK.stickers.splice(idx, 1);
+        if (state.stickerCat === idx) state.stickerCat = 0;
+        else if (state.stickerCat > idx) state.stickerCat--;
+      }
+      majorKey = '';
+      return;
+    }
+    const cat = { name: state.major || f.short, items: SK.majorStickers(f, state.major), major: true };
+    if (idx >= 0) SK.stickers[idx] = cat; else SK.stickers.unshift(cat);
+    const key = state.themeId + '|' + state.major;
+    if (key !== majorKey) { state.stickerCat = 0; majorKey = key; }
+  }
+
+  function buildFakultas(box) {
+    if (!box) return;
+    box.innerHTML = '';
+    const title = document.createElement('p');
+    title.className = 'fak-title';
+    title.textContent = 'Frame fakultas';
+    const hint = document.createElement('p');
+    hint.className = 'hint';
+    hint.style.margin = '0 0 10px';
+    hint.textContent = 'Pilih fakultas, lalu pilih jurusanmu.';
+    const row = document.createElement('div');
+    row.className = 'theme-row fak-row';
+    SK.faculties.forEach(f => {
+      const t = SK.getTheme(f.themeId);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'theme-pick';
+      b.dataset.theme = t.id;
+      b.setAttribute('aria-pressed', String(t.id === state.themeId));
+      b.setAttribute('aria-label', 'Frame fakultas ' + f.name);
+      b.appendChild(themeThumb(t));
+      const s = document.createElement('span');
+      s.textContent = f.short;
+      b.appendChild(s);
+      b.addEventListener('click', () => setFakultas(t.id));
+      row.appendChild(b);
+    });
+    const wrap = document.createElement('div');
+    wrap.className = 'field fak-wrap';
+    wrap.hidden = true;
+    const sel = document.createElement('select');
+    sel.className = 'fak-major';
+    sel.id = 'fakMajor-' + (box.id || 'x');
+    const lab = document.createElement('label');
+    lab.htmlFor = sel.id;
+    lab.textContent = 'Jurusan';
+    sel.addEventListener('change', () => setMajor(sel.value));
+    const note = document.createElement('p');
+    note.className = 'note';
+    note.style.margin = '0';
+    note.textContent = 'Teks bawah bisa kamu ganti sendiri, misalnya dengan nama kampus.';
+    wrap.append(lab, sel, note);
+    box.append(title, hint, row, wrap);
+    refreshFak();
+  }
+
+  function refreshFak() {
+    const f = SK.getFaculty(state.themeId);
+    $$('.fak-wrap').forEach(w => { w.hidden = !f; });
+    if (!f) return;
+    $$('.fak-major').forEach(sel => {
+      if (sel.dataset.fac !== f.id) {
+        sel.innerHTML = '';
+        const first = document.createElement('option');
+        first.value = '';
+        first.textContent = 'Pilih jurusan';
+        sel.appendChild(first);
+        f.majors.forEach(m => {
+          const o = document.createElement('option');
+          o.value = m.n;
+          o.textContent = m.n;
+          sel.appendChild(o);
+        });
+        sel.dataset.fac = f.id;
+      }
+      sel.value = state.major;
+    });
   }
 
   /* ---------- sumber foto ---------- */
@@ -748,6 +876,7 @@
     cv.height = g.H;
     buildFilterThumbs();
     buildThemePicker($('#editThemes'), $('#editSwatches'));
+    buildFakultas($('#editFak'));
     buildStickerUi();
     buildFontChips();
     $('#captionInput').value = state.caption;
@@ -770,10 +899,12 @@
   function switchTab(name) {
     $$('#editTabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
     $$('.tabpanel').forEach(p => { p.hidden = p.id !== 'tab-' + name; });
+    if (name === 'stiker') buildStickerUi(); // paket stiker jurusan mengikuti tema yang sedang dipilih
   }
 
   /* ---------- stiker ---------- */
   function buildStickerUi() {
+    syncMajorStickers();
     const cats = $('#stickerCats');
     cats.innerHTML = '';
     SK.stickers.forEach((c, i) => {
@@ -1110,6 +1241,7 @@
   resetPhotos();
   buildLayoutChips();
   buildThemePicker($('#setupThemes'), $('#setupSwatches'));
+  buildFakultas($('#setupFak'));
   setSource(state.source);
   if (!window.isSecureContext) $('#httpsNote').hidden = false;
   bind();
