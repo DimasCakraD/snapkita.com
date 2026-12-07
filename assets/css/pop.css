@@ -1,0 +1,61 @@
+/* SnapKita Pop: lapisan tema ceria. Dimuat setelah style.css, tinggal hapus tautannya untuk kembali ke tampilan lama. */
+:root {
+  --paper: #fff4fa; --tint: #eadfff; --ink: #2b1b4d; --muted: #5d4f7c; --line: #dccdfc;
+  --cobalt: #ff5fa2; --cobalt-dark: #ff7db3; --flash: #ffd84d; --violet: #7c5cff; --link: #5b34c9;
+  --radius: 20px;
+  --display: Fredoka, "Baloo 2", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+}
+body { background: linear-gradient(160deg, #fff0f7 0%, #f3edff 55%, #eef9ff 100%) fixed; }
+a { color: var(--link); }
+:focus-visible { outline-color: var(--link); }
+h1, h2, .logo, .btn, .chip, .tabs button, .panel h2, .features dt, .theme-card span { font-family: var(--display); }
+
+/* tombol: garis tegas dan bayangan keras */
+.btn { border-width: 3px; font-weight: 600; min-height: 52px; box-shadow: 4px 4px 0 var(--ink); }
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+.btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+.btn.primary { background: var(--cobalt); border-color: var(--ink); color: var(--ink); }
+.btn.primary:hover { background: var(--cobalt-dark); border-color: var(--ink); }
+.btn.small { min-height: 42px; box-shadow: 3px 3px 0 var(--ink); }
+.btn.ghost { border-color: var(--ink); }
+.btn[disabled] { box-shadow: none; }
+
+/* halaman depan */
+.hero { position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; background: #ffd1e6; right: -140px; top: -170px; }
+.hero::after { content: ""; position: absolute; width: 320px; height: 320px; border-radius: 50%; background: #d9ccff; left: 34%; bottom: -190px; }
+.hero .wrap { position: relative; z-index: 1; }
+.hl { color: #e8408a; }
+.hero .promises li { padding: 6px 14px; background: #fff; border: 2px solid var(--ink); border-radius: 999px; color: var(--ink); font-weight: 600; }
+.hero .promises li::before { background: var(--violet); }
+.strip-stage::before { background: var(--tint); border: 3px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+.stk { position: absolute; font-size: 56px; line-height: 1; -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
+.stk.s1 { top: 2%; left: 6%; color: var(--flash); }
+.stk.s2 { right: 4%; top: 36%; color: var(--cobalt); }
+.stk.s3 { left: 2%; bottom: 14%; color: var(--violet); }
+.lbl { position: absolute; right: 0; bottom: 8%; transform: rotate(-8deg); background: var(--flash); border: 3px solid var(--ink); border-radius: 14px; padding: 6px 16px; font: 600 22px var(--display); box-shadow: 4px 4px 0 var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .stk { animation: bob 3.2s ease-in-out infinite; }
+  .stk.s2 { animation-delay: -1s; }
+  .stk.s3 { animation-delay: -2s; }
+}
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+
+.section h2 { font-weight: 700; }
+.theme-card canvas { border: 3px solid var(--ink); border-radius: 10px; box-shadow: 5px 5px 0 var(--ink); }
+.features { gap: 22px; }
+.features div { border: 3px solid var(--ink); border-radius: var(--radius); padding: 18px 20px; background: #fff; box-shadow: 5px 5px 0 var(--ink); }
+.features div:nth-child(3n+1) { background: #fff0f7; }
+.features div:nth-child(3n+2) { background: #f1ebff; }
+.features div:nth-child(3n) { background: #effaf6; }
+.event { box-shadow: 8px 8px 0 var(--cobalt); }
+
+/* halaman booth */
+.panel { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); border-radius: var(--radius); }
+.chip { border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--flash); box-shadow: 2px 2px 0 var(--ink); }
+.theme-pick[aria-pressed="true"] { border-color: var(--ink); background: var(--flash); }
+.swatch { border-color: var(--ink); }
+.swatch[aria-pressed="true"] { outline-color: var(--ink); }
+.tabs { border: 2px solid var(--ink); }
+.tabs button[aria-selected="true"] { background: var(--flash); border: 2px solid var(--ink); box-shadow: none; }

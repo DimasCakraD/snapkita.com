@@ -11,11 +11,15 @@
   <meta property="og:description" content="Strip foto ala photobooth dan GIF gerak langsung dari HP atau laptop. Gratis, tanpa daftar, tanpa watermark.">
   <meta property="og:image" content="https://dimascakrad.github.io/snapkita.com/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#2d4beb">
+  <meta name="theme-color" content="#ff5fa2">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/pop.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
 </head>
 <body>
   <header class="top">
@@ -34,7 +38,7 @@
     <section class="hero">
       <div class="wrap">
         <div>
-          <h1>Strip foto ala photobooth, langsung dari HP atau laptop.</h1>
+          <h1>Strip foto ala <span class="hl">photobooth</span>, langsung dari HP atau laptop.</h1>
           <p class="lead">Ambil foto dengan kamera atau unggah dari galeri, pilih tema, tambah stiker, lalu unduh hasil yang siap dicetak.</p>
           <div class="cta">
             <a class="btn primary" id="startBtn" href="booth.html">Mulai photobooth</a>
@@ -49,6 +53,7 @@
         </div>
         <div class="strip-stage" aria-hidden="true">
           <canvas id="heroStrip" width="600" height="1800"></canvas>
+          <span class="stk s1">★</span><span class="stk s2">♥</span><span class="stk s3">✦</span><span class="lbl">GRATIS!</span>
         </div>
       </div>
     </section>

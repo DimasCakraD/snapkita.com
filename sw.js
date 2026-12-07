@@ -1,8 +1,9 @@
 /* Cache sederhana supaya halaman tetap terbuka saat offline. Naikkan VERSION setiap kali file berubah. */
-const VERSION = 'snapkita-v3';
+const VERSION = 'snapkita-v4';
 const FILES = [
   './', 'index.html', 'booth.html', 'manifest.webmanifest',
   'assets/css/style.css',
+  'assets/css/pop.css',
   'assets/js/config.js', 'assets/js/themes.js', 'assets/js/render.js', 'assets/js/home.js', 'assets/js/booth.js',
   'assets/icons/icon-192.png', 'assets/icons/icon-512.png'
 ];
