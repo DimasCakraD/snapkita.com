@@ -1,5 +1,5 @@
 /* Cache sederhana supaya halaman tetap terbuka saat offline. Naikkan VERSION setiap kali file berubah. */
-const VERSION = 'snapkita-v2';
+const VERSION = 'snapkita-v3';
 const FILES = [
   './', 'index.html', 'booth.html', 'manifest.webmanifest',
   'assets/css/style.css',

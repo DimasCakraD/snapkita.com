@@ -143,12 +143,20 @@
           <div class="actions">
             <button class="btn primary" id="downloadBtn" type="button">Unduh PNG</button>
             <button class="btn" id="shareBtn" type="button" hidden>Bagikan</button>
-            <button class="btn" id="gifBtn" type="button" hidden>Unduh GIF (strip hidup)</button>
           </div>
           <div class="actions" style="margin-top:10px">
             <button class="btn flash" id="sheetBtn" type="button" hidden>Unduh lembar 4R (2 strip)</button>
           </div>
-          <div style="margin-top:12px"><img id="gifOut" alt="Pratinjau GIF strip hidup" hidden style="max-width:100%;max-height:420px;border-radius:8px;margin-bottom:8px"><a class="btn primary" id="gifSave" hidden>Simpan GIF</a></div>
+          <div id="gifOpts" hidden style="margin-top:14px">
+            <div class="note" style="margin:0 0 6px">GIF strip hidup (2 detik, berulang)</div>
+            <div class="actions" id="gifQ" role="group" aria-label="Kualitas GIF">
+              <button class="chip" type="button" data-q="ringan" aria-pressed="true">Ringan</button>
+              <button class="chip" type="button" data-q="hd" aria-pressed="false">HD</button>
+            </div>
+            <div class="actions" style="margin-top:8px"><button class="btn" id="gifBtn" type="button">Unduh GIF (strip hidup)</button></div>
+            <p class="note" style="margin:6px 0 0">Ringan sekitar 1-2 MB, cepat dibuat dan cocok untuk WhatsApp. HD lebih tajam, tapi lebih besar dan lebih lama.</p>
+          </div>
+          <div style="margin-top:12px"><img id="gifOut" alt="Pratinjau GIF strip hidup" hidden style="max-width:100%;max-height:420px;border-radius:8px;margin-bottom:8px"><a class="btn primary" id="gifSave" hidden>Simpan GIF</a> <button class="btn" id="gifShare" type="button" hidden>Bagikan GIF</button></div>
           <p class="note" id="sheetNote" hidden style="margin-bottom:0">Lembar 4R berisi dua strip yang sama. Cetak lalu gunting di tengah.</p>
         </div>
       </div>

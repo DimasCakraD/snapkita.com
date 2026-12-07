@@ -655,7 +655,7 @@
   }
 
   /* ---------- GIF strip hidup: semua slot diputar bersamaan, 2 detik berulang ---------- */
-  let gifBusy = false;
+  let gifBusy = false, lastGif = null;
   async function exportGif() {
     if (gifBusy) return;
     gifBusy = true;
@@ -665,7 +665,8 @@
       const mod = await import(new URL('gifenc.esm.js', JSBASE).href)
         .catch(() => import('https://cdn.jsdelivr.net/npm/gifenc@1.0.3/dist/gifenc.esm.js'));
       const { GIFEncoder, quantize, applyPalette } = mod;
-      const g = geo(), sc = gifScale(g), W = Math.round(g.W * sc), H = Math.round(g.H * sc);
+      const g = geo(), sc = gifScale(g), q = state.gifQ === 'hd' ? 1 : 0.6;
+      const W = Math.round(g.W * sc * q), H = Math.round(g.H * sc * q);
       const N = Math.max.apply(null, state.clips.map(c => c ? c.length : 0));
       const f = currentFilter();
       const full = document.createElement('canvas');
@@ -686,7 +687,7 @@
           return SK.applyFilter(cv, f.p);
         });
         SK.render(fx, renderOpts({ photos: photos }));
-        if (sc === 1) return fx.getImageData(0, 0, W, H);
+        if (sc * q === 1) return fx.getImageData(0, 0, W, H);
         ox.drawImage(full, 0, 0, W, H);
         return ox.getImageData(0, 0, W, H);
       };
@@ -719,6 +720,8 @@
       a.href = url;
       a.download = 'snapkita-' + Date.now() + '.gif';
       a.hidden = false;
+      lastGif = blob;
+      try { $('#gifShare').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([blob], 'snapkita.gif', { type: 'image/gif' })] })); } catch (e) { $('#gifShare').hidden = true; }
       toast('GIF siap (' + (blob.size / 1048576).toFixed(1) + ' MB). Ketuk Simpan GIF.');
     } catch (err) {
       toast('GIF gagal dibuat. Coba lagi.');
@@ -752,7 +755,8 @@
     buildPhotosList();
     const isStrip = layout().kind === 'strip';
     $('#sheetBtn').hidden = !isStrip;
-    $('#gifBtn').hidden = !(state.clips || []).some(Boolean);
+    $('#gifOpts').hidden = !(state.clips || []).some(Boolean);
+    $('#gifShare').hidden = true;
     $('#gifOut').hidden = true;
     $('#gifSave').hidden = true;
     $('#sheetNote').hidden = !isStrip;
@@ -1083,6 +1087,13 @@
     $('#sheetBtn').addEventListener('click', () => download(true));
     $('#shareBtn').addEventListener('click', share);
     $('#gifBtn').addEventListener('click', exportGif);
+    $$('#gifQ .chip').forEach(b => b.addEventListener('click', () => {
+      state.gifQ = b.dataset.q;
+      $$('#gifQ .chip').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    }));
+    $('#gifShare').addEventListener('click', async () => {
+      try { await navigator.share({ files: [new File([lastGif], 'snapkita-' + Date.now() + '.gif', { type: 'image/gif' })], title: 'Strip foto SnapKita' }); } catch (e) { /* dibatalkan */ }
+    });
     $('#restartBtn').addEventListener('click', () => {
       if (hasAnyPhoto() && !confirm('Mulai dari awal? Foto yang sudah diambil akan dihapus.')) return;
       resetPhotos();
